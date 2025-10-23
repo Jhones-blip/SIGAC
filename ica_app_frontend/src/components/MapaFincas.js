@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
 import './MapaFincas.css';
 import RegisterForm from './RegisterForm';
+import RegistroProduccion from './RegistroProduccion';
 
 
 
@@ -22,8 +23,8 @@ const MapaFincas = () => {
   const navigate = useNavigate();
   const token = localStorage.getItem('token');
   const mapRef = useRef(null);
-
-  
+  const [showRegistroProduccion, setShowRegistroProduccion] = useState(false);
+  const [selectedFincaId, setSelectedFincaId] = useState(null);
 
   // Estado para el formulario de registro de finca
   const [fincaData, setFincaData] = useState({
@@ -240,6 +241,15 @@ const handleUpdateFinca = (fincaId) => {
 };
 
 
+//funcion para agregar produccion a una finca
+const handleRegistroProduccion = (fincaId) => {
+  alert(`Registro de producción para la finca con ID: ${fincaId}`);
+  setSelectedFincaId(fincaId);
+  setShowRegistroProduccion(true);
+};
+
+
+
   return (
     <div className="map-container-with-sidebar">
       {/* Menú lateral */}
@@ -343,6 +353,19 @@ const handleUpdateFinca = (fincaId) => {
             >
               Eliminar
             </button>
+            <button
+          onClick={() => handleRegistroProduccion(f.id)}
+          style={{
+            backgroundColor: '#2196F3',
+            color: 'white',
+            border: 'none',
+            padding: '5px 10px',
+            borderRadius: '4px',
+            cursor: 'pointer'
+          }}
+        >
+          Registro de Producción
+        </button>
           </div>
         )}
       </div>
@@ -554,6 +577,14 @@ const handleUpdateFinca = (fincaId) => {
                 Registrar</button>
             </form>
           </div>
+        )}
+
+        {/* Formulario de registro de producción */}
+        {showRegistroProduccion && (
+          <RegistroProduccion
+            fincaId={selectedFincaId}
+            onClose={() => setShowRegistroProduccion(false)}
+          />
         )}
 
         {/* Formulario de registro de usuarios */}
